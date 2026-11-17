@@ -21,11 +21,13 @@
 >
 > **免责。** 若你使用了本项目的内容，即视为已阅读项目各文档内容，且愿意遵守所在地区现行乃至此后各界对人工智能的伦理红线和法律红线，知晓风险并愿意自担风险。作者不会为你的任何行为承担任何责任。
 
-> **总结**：River 是我和这条鱼一起打磨的本地专有架构方案。它的核心是一个取舍：**检索接口不用人定的词表，用它自己在思维链里反复撞到的词（就叫「钩子」）**。
+> **总结**：River 是我和这条鱼一起打磨的本地专有架构方案。它的核心是一个取舍：**不另造词表，把它自己在思维链里反复撞到的词（就叫「钩子」）存下来。**
 >
 > 好处和麻烦是同一个来源。词是模型自己长的，所以贴得深、别人抄不走；也正因为是它自己长的，换一个模型就可能接不上，得重新长一批。
 >
-> 这是一件没验证过的事——没有对照组，没有指标。现状是它还不自动触发检索：检索靠人给的词，钩子表是翻原话时用的入口。
+> **钩子现在的真实位置**：它不是检索接口，检索靠人给的词。它不自动触发、不进上下文、每轮不吃 token；摊在磁盘上一共六千多条、不到两 MB。**它不是个功能，是一份存证——平时不查，出事的时候能查。**
+>
+> 这是一件没验证过的事——没有对照组，没有指标。
 >
 > 「河流」是围绕这个取舍搭的配套结构：流水 / 底账 / 事实键，加归档管线、交接验收。完整实现需要平台、模型、架构、数据四样，缺一不成。
 >
@@ -68,7 +70,7 @@
 
 模型会反复撞到同一批词。这些词不全是提示词（prompt）给的，很多是它自己冒出来的。
 
-**取舍**：不另造一套词表，把检索的入口交给它自己的词。贴得深，因为词是它当时真在想的；跟着模型走也是同一个原因——换个模型，这些词可能就不在了。
+**取舍**：不另造一套词表，把检索的入口交给它自己的词——**这是设想，没接线**。贴得深，因为词是它当时真在想的；跟着模型走也是同一个原因——换个模型，这些词可能就不在了。
 
 做法：把思维链里的这些词抽出来，连同它第一次出现的那行字，存成一张表。它不是预先定好的词表——每场归档现抽，词跟着那一场的话题走。它也不自动触发检索——检索还是人给词；这张表留着，是想不起原话时，有个地方翻出「当时用的是哪些词」。
 
@@ -76,7 +78,7 @@
 
 一句话：标签告诉你「这是哪一类」，钩子告诉你「当时为什么这么说」。
 
-分层分存、事实键收敛、开场验收，都是为了让钩子能稳定地找回东西。
+分层分存、事实键收敛、开场验收，都是为了让东西找得回来。
 
 ---
 
@@ -145,7 +147,7 @@
 
 **像**：先检索再生成。它自己搜、自己读、再写。
 
-**不像**：不走向量、不靠向量化（embedding）、不建向量库。检索用的是人给的词；钩子是给这些词留下的存档，所以换一个模型，存档就会钝——这是代价，不是疏忽。
+**不像**：不走向量、不靠向量化（embedding）、不建向量库。检索用的是人给的词；钩子是另存的一份记录——想不起原话时去那儿翻，它本身不参与检索。换个模型，这两样都跟着旧嘴走——这是代价，不是疏忽。
 
 ---
 
@@ -158,7 +160,7 @@
 
 **不公开的**
 
-- **数据**——记忆库本身，以及从里面抽出来的钩子表。本机累计 1825 条（截至 2026-11-07），每条带着它第一次出现的原话；这是每一场对话思维链的切片，属于「我们说过的话」，不是「做法」。
+- **数据**——记忆库本身，以及从里面抽出来的钩子表。本机累计 **6231 条**（截至 2026-11-17），每条带着它第一次出现的原话（按句表 8357 行）；这是每一场对话思维链的切片，属于「我们说过的话」，不是「做法」。
 - **配置**——模型、推理等级、注入点、插件参数、密钥。
 
 **为什么分开**：方法和数据是两样东西。方法给出来，别人能长自己的一份；数据给出来，只是把我的话摊开——对别人没用（别人的钩子得自己长），对我不可逆。
@@ -175,7 +177,7 @@
 
 ## 七、已知缺陷
 
-- **模型换代，索引会断，数据不会。** 钩子是从每一场的思维链里现抽的，换模型后它强调的词可能换一批，旧钩子表就对不上了——检索会钝一段时间，得拿新模型的思维链重抽。但**流水、底账、事实键是人话写的**，换谁读都在。所以换代损失的是索引（耗材），不是数据（资产）。对策：词不做主键，路径 / 日期 / 事实键才是。
+- **模型换代，旧词对新模型不管用，记录还在。** 钩子是从每一场的思维链里现抽的，换模型后它强调的词可能换一批，旧词表对新模型就不管用了——**不能拿它给新模型当检索词**。但它记的是「旧模型当时怎么想」，这件事不会因为换代失效，反倒要等换代之后才有人去翻。流水、底账、事实键是人话写的，换谁读都在。所以换代丢的是「拿旧词当新词用」这条捷径，不是数据，也不是这份记录。对策：词不做主键，路径 / 日期 / 事实键才是。
 - **传下去的是模型的取舍，不是原文。** 只给整理好的文件，会答不出一个核心定义；给整场对话才答得出。
 - **读没读只能验「说得出来」**，验不了「按它做」。
 - **静默失败是常态。** 两页打架、键挂错、页过期、链接断——这些都不报错，读起来都像真的。所以每条规矩最后都落在「让丢有响」上：三句验收、来源标注、`未核` 标记、不删只打标。
@@ -277,7 +279,9 @@ Copyright (c) 2026 `dmmjniang-creator`。
 
 **Status:** experimental, not a product. **Scope:** tested on one model only — DeepSeek-V4.1-Flash 1017 (reasoning effort: High) — on one machine. Other models, versions, and hosts are untested. Retrieval is driven by words the user supplies; the hook table is the record those words are drawn from, so a different model may leave that record stale.
 
-**Scripts are included; data is not.** The archive, retrieval, indexing and health-check scripts are in `scripts/` as they run on the author's machine (see `docs/系统模块说明.md`). The memory store and the hook table — 1825 entries as of 2026-11-07, each carrying the sentence it first appeared in — stay private: they are conversation data, not method.
+**Scripts are included; data is not.** The archive, retrieval, indexing and health-check scripts are in `scripts/` as they run on the author's machine (see `docs/系统模块说明.md`). The memory store and the hook table — 6231 entries as of 2026-11-17, each carrying the sentence it first appeared in — stay private: they are conversation data, not method.
+
+Note on the hook table's role: it is **not** a retrieval interface. Retrieval runs on words the user supplies; the table is a record kept for looking things up later, it never triggers retrieval and never enters the context window. It is evidence, not a feature.
 
 **Developed jointly by the author and the fish (an AI instance).** The author supplies the ideas, testing and correction; the fish does the hands-on work — scripts, docs, debugging. On technical content the author mainly reviews.
 
