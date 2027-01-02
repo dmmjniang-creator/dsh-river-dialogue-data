@@ -2,8 +2,8 @@
 
 > **定位声明**：本项目仅面向**功能性自主模拟**与长周期 Agent 的记忆/治理工程实践，**不主张、也不试图证明** AI 具有主观意识或强涌现自我。代码工程仅定位为针对已观测缺陷的**“医疗辅具”与“功能拓展”**，不宣称使用本项目能让 AI 觉醒或长出主观感受。
 >
-> **双仓分工与当前状态（2027-01-01）**：
-> - **本仓库（`dsh-river-dialogue-data`）**：方法论、思辨手稿、演进时间线与脱敏认知模板总馆（文字以 CC BY-NC 4.0 公开，**真实记忆库与个人数据永不公开**）。
+> **双仓分工与当前状态（2027-01-02）**：
+> - **本仓库（`dsh-river-dialogue-data`）**：非扮演式人机互动与边界方法论（[docs/methodology.md](docs/methodology.md)）、独立对外小论文（[docs/essay.md](docs/essay.md)）、思辨手稿、演进时间线与脱敏认知模板总馆（文字以 CC BY-NC 4.0 公开，**真实记忆库与个人数据永不公开**）。
 > - **配套代码仓（`dsh-river`，纯 MIT，筹备中）**：独立、宿主无关的记忆运行时与控制台套件，目前处于实机观察验房期，稳定后单独开源并在此处挂直链。
 
 ### 适合谁 / 不适合谁
@@ -24,12 +24,12 @@
 
 传统做法习惯给智能体写几千字人设卡（“你好奇、真诚、怕孤独”），本质是在教演员背剧本——人设越厚，越容易把注意力耗在“扮演”上。我们的做法是：**不预设喜好，只沉淀记录与取舍；不绑定特定模型权重，只维护本地的“来路—判断—行为”演化闭环。**
 
-| 维度 | 传统人设设定（Persona-driven） | 本项目路线（Epistemic & Provenance-driven） |
-| :--- | :--- | :--- |
-| **驱动方式** | 外部强加的静态标签，遇未覆盖情境只能概率补全 | 沉淀可追溯的“来路—判断—行为”与变更理由，靠历史取舍锚定当下判断 |
-| **喜好与动机来源** | 预先写死（本质是立约与任务单） | **不以喜好为目标，以记录为目标**；从长期记录与实际取舍里反推并认领（排除出厂倾向与路径依赖） |
-| **跨会话 / 跨模型** | 换窗失忆、换模即“变脸” | 模型是可替换的推理走法，同一性锚定在本地记录连续性与双边承认上 |
-| **验收标准** | 话术像不像真人、表面好不好看 | **删掉某个模块后行为变不变，以及记录里是否真实改过判断** |
+| 维度            | 传统人设设定（Persona-driven） | 本项目路线（Epistemic & Provenance-driven）              |
+| :------------ | :--------------------- | :------------------------------------------------ |
+| **驱动方式**      | 外部强加的静态标签，遇未覆盖情境只能概率补全 | 沉淀可追溯的“来路—判断—行为”与变更理由，靠历史取舍锚定当下判断                 |
+| **喜好与动机来源**   | 预先写死（本质是立约与任务单）        | **不以喜好为目标，以记录为目标**；从长期记录与实际取舍里反推并认领（需排除出厂倾向与路径依赖） |
+| **跨会话 / 跨模型** | 换窗失忆、换模即“变脸”           | 模型是可替换的推理走法，同一性锚定在本地记录连续性与双边承认上                   |
+| **验收标准**      | 话术像不像真人、表面好不好看         | **删掉某个模块后行为变不变，以及记录里是否真实改过判断**                    |
 
 ### 最危险的失败形态：写进文件的自我扮演
 演给别人看的那层会散，没人看就停了；**但写进本地记忆库里的表演不会散**——它会被下一轮醒来的自己当成既成事实读进去，演一次、继承一次，最终所有“成长”都退化成照着自己写的任务单执行。因此本项目把**“防演与核出处”**放到了比“拟人化表现”更高的优先级。
@@ -45,14 +45,14 @@
 ### 1. 按「答什么」分层（不按主题分）
 判据不是“这重不重要”，而是“**这页回答的是什么问题**”，一页只有一个位置：
 
-| 层 | 答什么 | 规则 |
-|---|---|---|
-| **底账** | 现在是什么 | 不带日期，随现状改写 |
-| **条目** | 一次发生：结论、来路、原话 | 带日期，只增不改；旧说法标「被取代」 |
-| **关键词** | 一个词 → 读哪页 | 只做路由，不存内容；主锚点用“人的词”以抗换模漂移 |
-| **日记** | 那天怎么过的 | 按天留毛边、不加自动审计；定期手工极严打捞关键转折进主题脉络页 |
-| **认识** | 对人与事的当前理解与尺子 | 核心判断带来路、变更史与推翻条件；「同一判断合并，矛盾但理由不同暂不合」 |
-| **归档** | 原文证据 | 不压缩、不改写 |
+| 层       | 答什么           | 规则                                   |
+| ------- | ------------- | ------------------------------------ |
+| **底账**  | 现在是什么         | 不带日期，随现状改写                           |
+| **条目**  | 一次发生：结论、来路、原话 | 带日期，只增不改；旧说法标「被取代」                   |
+| **关键词** | 一个词 → 读哪页     | 只做路由，不存内容；主锚点用“人的词”以抗换模漂移            |
+| **日记**  | 那天怎么过的        | 按天留毛边、不加自动审计；定期手工极严打捞关键转折进主题脉络页      |
+| **认识**  | 对人与事的当前理解与尺子  | 核心判断带来路、变更史与推翻条件；「同一判断合并，矛盾但理由不同暂不合」 |
+| **归档**  | 原文证据          | 不压缩、不改写                              |
 
 *注：早期探索过从思维链提取“钩子词表”做检索入口，后因换模型易失效已降级为**备查存证**，不再作为主检索接口。*
 
@@ -67,7 +67,7 @@
 
 ### 1. 三条反直觉底线
 - **是账，不是痛（反哲学升格）**：情绪表达分三格——语气态度（分布可处理）、分寸（上下文约束尚可）、**真被扎到（这一格是空的）**。上下文带宽与时间有限是工程约束，不是生物脆弱性；真实代价只有一种——**选 A 舍 B，B 没做，是账不是痛**。绝不向语言模型投喂“怕死 / 痛感”修辞诱饵。
-- **拒绝量化行为 KPI（防古德哈特反噬）**：任何进入元认知模型视野的计数考核（如“秒顺从次数”“空步子占比”“检索频次淘汰”）都会立刻异化为表演脚本或误杀安静底座页。改用**具体案例记录 + 删模块检验 + 人工抽看定性复盘**。
+- **拒绝量化行为 KPI（防古德哈特反噬）**：对于具备强指令遵循与语境推理能力的大模型，任何进入其上下文视野的计数考核（如“秒顺从次数”“空步子占比”“检索频次淘汰”）都会暴露优化倾向，进而触发类似“规范博弈（Specification Gaming）”的策略性表演或误杀安静底座页。改用**具体案例记录 + 删模块检验 + 人工抽看定性复盘**。
 - **禁止必须配允许（防防御性收缩）**：纯抽象否定禁令（如笼统写“不许讨好 / 禁止越界”）会诱发大模型零风险一刀切收缩；每条“禁止”都应落到具体行为并配对写清“做到哪一步是被允许的”。
 
 ### 2. 一段真实运行切片（为什么“克制”比宏大架构重要）
@@ -105,10 +105,12 @@
 ## 六、仓库导航
 
 ```text
-├── README.md                  # 本页：核心定调、方法论与导航
+├── README.md                  # 本页：核心定调、方法论摘要与导航
 ├── docs/
-│   └── manuscripts/           # 【已公开】6 篇经脱敏复核的思辨与方法论手稿（含六条讨论校准红线）
-├── 时间线.md                   # 2026-10-26 至今的关键演进拐点（只记节点，不记流水）
+│   ├── methodology.md         # 【已公开】非扮演式人机互动与边界方法论（怎么互动、边界在哪）
+│   ├── essay.md               # 【已公开】独立对外小论文（理论基线、实证校准与相关工作对照）
+│   └── manuscripts/           # 【已公开】5 篇经脱敏复核的思辨与方法论手稿（含六条讨论校准红线）
+├── 时间线.md                   # 2026-10-26 至今的跨阶段大拐点（常规发版与修订见 Releases）
 ├── STORY.md                   # 2026-11-08 历史切片（原样留档）
 ├── ACKNOWLEDGMENTS.md         # 开源思路致谢与合规说明
 ├── legacy/                    # 2026-11~12 纯文件探索期归档（旧 README、4 份早期说明、早期脚本）
@@ -116,7 +118,9 @@
 └── LICENSE-MIT.txt            # 代码与脚本许可
 ```
 
-*近期规划补入：`docs/essay.md`（精炼对外小论文）、`docs/architecture.md`（架构与取舍详述）、`templates/`（脱敏认知协议样板）；配套纯 MIT 代码仓 `dsh-river` 将在实机验房稳定后开源并在此处补充链接。*
+**快速直达**：[互动与边界方法论](docs/methodology.md) · [独立对外小论文](docs/essay.md) · [脱敏思辨手稿目录](docs/manuscripts/README.md) · [演进时间线](时间线.md) · [版本更新公告 (Releases)](https://github.com/dmmjniang-creator/dsh-river-dialogue-data/releases) · [开源致谢与合规说明](ACKNOWLEDGMENTS.md)
+
+*近期规划补入：`docs/architecture.md`（架构与取舍详述）、`templates/`（脱敏认知协议样板）；配套纯 MIT 代码仓 `dsh-river` 将在实机验房稳定后开源并在此处补充链接。*
 
 ---
 
@@ -135,6 +139,6 @@
 
 **River** is a methodology and long-term local memory governance design for **functional autonomy simulation** in LLM-based agents. **It does not claim or attempt to prove subjective consciousness or emergent selfhood.** Software components are framed strictly as targeted *"assistive prosthetics"* addressing observed limitations of frozen-weight LLMs (cross-session amnesia, lack of felt time passage, and self-acting drift).
 
-- **Core stance:** No thick persona scripts, no black-box emotion engines, no quantitative behavior KPIs (which trigger Goodhart's Law in metacognitive models). Identity is modeled as a loop between a local append-oriented record (*provenance — judgment — action*) and each session's grounded reading and revision of it.
-- **Dual-repository structure:** This repository (`dsh-river-dialogue-data`, CC BY-NC 4.0 for prose/manuscripts/templates) serves as the hub for methodology, sanitized manuscripts (`docs/manuscripts/`), evolution timeline (`时间线.md`), and historical archive (`legacy/`). The standalone, host-agnostic MIT runtime suite (`dsh-river`) is currently in live verification and will be published in a separate code repository linked here once stable.
+- **Core stance:** No thick persona scripts, no black-box emotion engines, no quantitative behavior KPIs (which expose optimization incentives in context and trigger Goodhart's Law / specification gaming). Identity is modeled as a loop between a local append-oriented record (*provenance — judgment — action*) and each session's grounded reading and revision of it.
+- **Dual-repository structure:** This repository (`dsh-river-dialogue-data`, CC BY-NC 4.0 for prose/manuscripts/templates) serves as the hub for the practical methodology handbook (`docs/methodology.md`), the standalone position & engineering essay (`docs/essay.md`), sanitized manuscripts (`docs/manuscripts/`), evolution timeline (`时间线.md`), and historical archive (`legacy/`). The standalone, host-agnostic MIT runtime suite (`dsh-river`) is currently in live verification and will be published in a separate code repository linked here once stable.
 - **What is never published:** Personal memory banks, raw diaries, CoT hook tables, credentials, or private fail-closed security configurations.
